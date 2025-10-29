@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Right or Wrong - Kids Learning App</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState } = React;
+        
+        const CheckIcon = () => (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            </svg>
+        );
+        
+        const XIcon = () => (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        );
+        
+        const RotateCcwIcon = () => (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+            </svg>
+        );
+        
+        const ChevronRightIcon = () => (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+        );
+
+        const RightOrWrongApp = () => {
+            // CUSTOMIZE YOUR VIDEOS AND QUESTIONS HERE!
+            const [scenarios] = useState([
+                {
+                    id: 1,
+                    videoId: 'kffacxfA7G4', // Replace with your YouTube video ID
+                    question: "What did the character do wrong?",
+                    options: [
+                        { text: "Didn't wash their hands before eating", correct: true },
+                        { text: "Said 'please' and 'thank you'", correct: false },
+                        { text: "Cleaned up their toys", correct: false },
+                        { text: "Helped a friend", correct: false }
+                    ]
+                },
+                {
+                    id: 2,
+                    videoId: 'kffacxfA7G4', // Replace with your YouTube video ID
+                    question: "What should the character have done instead?",
+                    options: [
+                        { text: "Share their toys with others", correct: true },
+                        { text: "Take all the toys for themselves", correct: false },
+                        { text: "Hide the toys", correct: false },
+                        { text: "Break the toys", correct: false }
+                    ]
+                },
+                {
+                    id: 3,
+                    videoId: 'kffacxfA7G4', // Replace with your YouTube video ID
+                    question: "How should we treat our friends?",
+                    options: [
+                        { text: "With kindness and respect", correct: true },
+                        { text: "Be mean to them", correct: false },
+                        { text: "Ignore them", correct: false },
+                        { text: "Only play alone", correct: false }
+                    ]
+                }
+            ]);
+
+            const [currentScenario, setCurrentScenario] = useState(0);
+            const [selectedAnswer, setSelectedAnswer] = useState(null);
+            const [showFeedback, setShowFeedback] = useState(false);
+            const [score, setScore] = useState(0);
+
+            const handleAnswerClick = (index) => {
+                if (showFeedback) return;
+                
+                setSelectedAnswer(index);
+                setShowFeedback(true);
+                
+                if (scenarios[currentScenario].options[index].correct) {
+                    setScore(score + 1);
+                }
+            };
+
+            const handleNext = () => {
+                if (currentScenario < scenarios.length - 1) {
+                    setCurrentScenario(currentScenario + 1);
+                    setSelectedAnswer(null);
+                    setShowFeedback(false);
+                }
+            };
+
+            const handleRestart = () => {
+                setCurrentScenario(0);
+                setSelectedAnswer(null);
+                setShowFeedback(false);
+                setScore(0);
+            };
+
+            const isComplete = currentScenario === scenarios.length - 1 && showFeedback;
+            const scenario = scenarios[currentScenario];
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-purple-400 via-pink-300 to-blue-300 p-4">
+                    <div className="max-w-7xl mx-auto">
+                        <div className="text-center mb-8 mt-4">
+                            <h1 className="text-5xl font-bold text-white drop-shadow-lg mb-2">
+                                Right or Wrong? 🤔
+                            </h1>
+                            <p className="text-xl text-white drop-shadow">Watch and Learn!</p>
+                            <div className="mt-4 bg-white rounded-full px-6 py-2 inline-block shadow-lg">
+                                <span className="text-2xl font-bold text-purple-600">
+                                    Score: {score} / {scenarios.length}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                            <div className="grid md:grid-cols-2 gap-0">
+                                <div className="bg-black p-6 flex items-center justify-center">
+                                    <div className="w-full aspect-video">
+                                        <iframe
+                                            width="100%"
+                                            height="100%"
+                                            src={`https://www.youtube.com/embed/${scenario.videoId}`}
+                                            title="Educational Video"
+                                            frameBorder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowFullScreen
+                                            className="rounded-lg"
+                                        ></iframe>
+                                    </div>
+                                </div>
+
+                                <div className="p-8 flex flex-col justify-center bg-gradient-to-br from-yellow-50 to-orange-50">
+                                    <div className="mb-6">
+                                        <div className="text-sm font-semibold text-purple-600 mb-2">
+                                            Question {currentScenario + 1} of {scenarios.length}
+                                        </div>
+                                        <h2 className="text-3xl font-bold text-gray-800 mb-8">
+                                            {scenario.question}
+                                        </h2>
+                                    </div>
+
+                                    <div className="space-y-4 mb-6">
+                                        {scenario.options.map((option, index) => {
+                                            const isSelected = selectedAnswer === index;
+                                            const isCorrect = option.correct;
+                                            const showCorrect = showFeedback && isCorrect;
+                                            const showIncorrect = showFeedback && isSelected && !isCorrect;
+
+                                            return (
+                                                <button
+                                                    key={index}
+                                                    onClick={() => handleAnswerClick(index)}
+                                                    disabled={showFeedback}
+                                                    className={`
+                                                        w-full p-4 rounded-xl text-left font-semibold text-lg
+                                                        transition-all duration-300 transform hover:scale-102
+                                                        flex items-center justify-between
+                                                        ${!showFeedback && 'hover:shadow-lg hover:bg-purple-50 border-2 border-gray-200'}
+                                                        ${showCorrect && 'bg-green-500 text-white border-2 border-green-600'}
+                                                        ${showIncorrect && 'bg-red-500 text-white border-2 border-red-600'}
+                                                        ${!showFeedback && !isSelected && 'bg-white'}
+                                                        ${!showFeedback && 'cursor-pointer'}
+                                                        ${showFeedback && 'cursor-not-allowed'}
+                                                    `}
+                                                >
+                                                    <span>{option.text}</span>
+                                                    {showCorrect && <CheckIcon />}
+                                                    {showIncorrect && <XIcon />}
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+
+                                    {showFeedback && (
+                                        <div className="space-y-4">
+                                            <div className={`
+                                                p-4 rounded-xl text-center font-bold text-lg
+                                                ${scenario.options[selectedAnswer].correct 
+                                                    ? 'bg-green-100 text-green-800' 
+                                                    : 'bg-red-100 text-red-800'}
+                                            `}>
+                                                {scenario.options[selectedAnswer].correct 
+                                                    ? '🎉 Great job! That\'s correct!' 
+                                                    : '❌ Oops! Try to remember for next time!'}
+                                            </div>
+
+                                            {!isComplete ? (
+                                                <button
+                                                    onClick={handleNext}
+                                                    className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-4 rounded-xl font-bold text-xl hover:from-purple-600 hover:to-pink-600 transition-all shadow-lg flex items-center justify-center gap-2"
+                                                >
+                                                    Next Question <ChevronRightIcon />
+                                                </button>
+                                            ) : (
+                                                <button
+                                                    onClick={handleRestart}
+                                                    className="w-full bg-gradient-to-r from-blue-500 to-green-500 text-white py-4 rounded-xl font-bold text-xl hover:from-blue-600 hover:to-green-600 transition-all shadow-lg flex items-center justify-center gap-2"
+                                                >
+                                                    <RotateCcwIcon /> Play Again
+                                                </button>
+                                            )}
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="mt-6 bg-white rounded-full h-4 overflow-hidden shadow-lg">
+                            <div 
+                                className="h-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-500"
+                                style={{ width: `${((currentScenario + (showFeedback ? 1 : 0)) / scenarios.length) * 100}%` }}
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<RightOrWrongApp />, document.getElementById('root'));
+    </script>
+</body>
+</html>
